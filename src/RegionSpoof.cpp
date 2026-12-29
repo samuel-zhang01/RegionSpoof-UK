@@ -1,3 +1,4 @@
+// UK adaptation: set B/A only, preserve country of origin and check writes.
 // RegionSpoof.kext — overrides IOPlatformExpertDevice region props for MobileGestalt.
 #include <IOKit/IOService.h>
 #include <IOKit/IOLib.h>

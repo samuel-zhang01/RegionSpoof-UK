@@ -1,7 +1,8 @@
+// UK adaptation: module version changed to 1.0.1.
 /*
  * kmod_info.c — provides the `_kmod_info` symbol the kext linker requires.
  * Without this, `kmutil load` fails with "must have a _kmod_info symbol".
- * Built and linked alongside RegionSpoof.cpp (see ../BUILD.md).
+ * Built and linked alongside RegionSpoof.cpp (see ../build.sh).
  */
 #include <mach/mach_types.h>
 #include <mach/kmod.h>

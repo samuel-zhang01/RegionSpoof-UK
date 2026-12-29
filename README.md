@@ -1,12 +1,14 @@
 # RegionSpoof UK
 
-Private recovery copy of **1.0.1** for an Apple M4 Pro running **macOS 27.3.1 (26C91)**. The installed kernel extension reports the UK sales code `B/A` in memory and leaves the manufacturing country alone. It does not change the Apple Account, language, physical location or firmware.
+Experimental UK build **1.0.1** for an Apple M4 Pro running **macOS 27.3.1 (26C91)**. The installed kernel extension reports the UK sales code `B/A` in memory and leaves the manufacturing country alone. It does not change the Apple Account, language, physical location or firmware.
+
+[Region codes and test results](REGIONS.md) · **UK only.** No other target is selectable in this release.
 
 **Already installed?** Start with [Check UK.command](<Check UK.command>). If the region is B/A, all three answers are 4 and the model says available, no refresh is needed.
 
 [Phone guide](UK-RegionSpoof-Guide.pdf) · [Source](src) · [Checksums](SHA256SUMS) · [Restore full security](#restore-full-security)
 
-The PDF is the original pre-install guide. Its folder path refers to the original copy. Use the root of this clone instead. The live checks below supersede its initial untested status.
+The phone guide was written before testing. Use the root of your clone in place of its example folder. The results below supersede its pre-install status.
 
 ## What was verified
 
@@ -16,12 +18,12 @@ After approval and restart, macOS loaded `com.local.RegionSpoof` 1.0.1. All thre
 
 ## Restore a clean copy
 
-With GitHub CLI signed into an account with private access, use an empty destination. Skip cloning if this folder already exists.
+Use an empty destination and GitHub CLI. Skip cloning if this folder already exists.
 
 ```sh
-mkdir -p ~/GitGub
-gh repo clone samuel-zhang01/RegionSpoof-UK ~/GitGub/RegionSpoof-UK
-cd ~/GitGub/RegionSpoof-UK
+mkdir -p ~/GitHub
+gh repo clone samuel-zhang01/RegionSpoof-UK ~/GitHub/RegionSpoof-UK
+cd ~/GitHub/RegionSpoof-UK
 shasum -a 256 -c SHA256SUMS
 sw_vers
 /bin/bash 'Check UK.command'
@@ -58,7 +60,7 @@ After an OS update, run the checker before making any changes. A new build requi
 
 ## Source and maintenance
 
-Adapted from [SkyBlue997/enableMacosAI](https://github.com/SkyBlue997/enableMacosAI/tree/9c617ed94974173c6250819e5a08f95f5328d7d8) under [Apache 2.0](LICENSE). Local changes replace LL/A with B/A, omit the country-of-origin override, check property writes, bump the version and provide manual installation, checking and removal. The original US loader is excluded.
+Adapted from [SkyBlue997/enableMacosAI](https://github.com/SkyBlue997/enableMacosAI/tree/b196fd966662a7c5ea0ee91be8c21c9759e0d12c) under [Apache 2.0](LICENSE). Local changes replace LL/A with B/A, omit the country-of-origin override, check property writes, bump the version and provide manual installation, checking and removal. The original US loader is excluded.
 
 The archived Payload contains the exact installed executable, Info.plist and ad-hoc signature resources. [build.sh](build.sh) compiles a separate review copy with Xcode and Apple Silicon kernel headers. Run `/bin/bash build.sh` from the project root. It never installs or replaces the archive. Compiler, SDK and signing differences can change the output. The install and removal tools pin the archived hashes. Reassess compatibility, update checksums in both tools and verify a new build independently before packaging another revision.
 
